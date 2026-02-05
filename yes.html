@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Yay! 💖</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+        color: #fff;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 50px 40px;
+        border-radius: 25px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        max-width: 500px;
+    }
+
+    h1 {
+        font-size: 36px;
+        margin-bottom: 20px;
+        color: #fff;
+        text-shadow: 1px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.6;
+        color: #fff;
+        margin-bottom: 30px;
+    }
+
+    .heart {
+        font-size: 48px;
+        animation: beat 1s infinite alternate;
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+    @keyframes beat {
+        from { transform: scale(1); }
+        to { transform: scale(1.3); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Yay! 💖 You said YES!</h1>
+    <p>
+        My heart just jumped with joy!  
+        Thank you for making this Valentine’s Day so special.  
+        Every moment with you feels like a beautiful dream. 🌹
+    </p>
+    <div class="heart">💘</div>
+</div>
+
+</body>
+</html>

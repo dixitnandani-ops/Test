@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+        background: white;
+        padding: 40px 50px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        text-align: center;
+        max-width: 420px;
+        width: 90%;
+    }
+
+    h1 {
+        color: #e63946;
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #555;
+        font-size: 17px;
+        line-height: 1.6;
+        margin-bottom: 35px;
+    }
+
+    .buttons {
+        position: relative;
+        width: 100%;
+        height: 120px;
+    }
+
+    button {
+        padding: 14px 32px;
+        font-size: 18px;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #yesBtn {
+        background: #e63946;
+        color: white;
+        position: absolute;
+        left: 40px;
+        top: 40px;
+        z-index: 10;
+        box-shadow: 0 8px 20px rgba(230,57,70,0.4);
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.08);
+        box-shadow: 0 12px 28px rgba(230,57,70,0.6);
+    }
+
+    #noBtn {
+        background: #e4e4e4;
+        color: #999;
+        position: absolute;
+        left: 200px;
+        top: 40px;
+        pointer-events: none;
+        transition: left 0.05s linear, top 0.05s linear;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Will you be my Valentine? 💕</h1>
+    <p>
+        Some days are meant to be shared with the right person.
+Would you like to make this Valentine’s Day a beautiful memory with me? 🌹
+    </p>
+
+    <div class="buttons" id="container">
+        <button id="yesBtn" onclick="goToYesPage()">Yes 💖</button>
+        <button id="noBtn">No</button>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const container = document.getElementById("container");
+
+function moveNoButton() {
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+container.addEventListener("mousemove", (e) => {
+    const rect = noBtn.getBoundingClientRect();
+    const distance = Math.hypot(
+        e.clientX - (rect.left + rect.width / 2),
+        e.clientY - (rect.top + rect.height / 2)
+    );
+
+    if (distance < 90) {
+        moveNoButton();
+    }
+});
+
+function goToYesPage() {
+    window.location.href = "yes.html";
+}
+</script>
+
+</body>
+</html>
